@@ -1,0 +1,12 @@
+{
+  "crid_version": "0.1",
+  "prompt_version": "0.1",
+  "llm": {
+    "provider": "groq",
+    "plan": "free",
+    "primary_model": "openai/gpt-oss-120b",
+    "backup_model": "openai/gpt-oss-20b",
+    "api_key_env_var": "GROQ_API_KEY",
+    "temperature": 0
+  }
+}
