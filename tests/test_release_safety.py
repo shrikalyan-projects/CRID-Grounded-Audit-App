@@ -41,10 +41,10 @@ def test_clean_tree_passes(tmp_path):
 def test_ignore_matcher_behaviour():
     rules = rsc.load_ignore_rules(ROOT)
     for ignored in (".env", ".env.local", ".streamlit/secrets.toml", "logs/runs.jsonl", "reports/a/b.md",
-                    "data/auditor_responses/x.jsonl", "x/__pycache__/m.pyc", "key.pem"):
+                    "data/auditor_responses/x.jsonl", "x/__pycache__/m.pyc", "key.pem", "data/expert_labels/expert_labels.json", "data/raw/CRID_MASTER.xlsx", "data/test_cases/validation_cases.json", "data/test_cases/final_test_cases.json"):
         assert rsc.is_ignored(ignored, rules), ignored
     for kept in (".env.example", ".streamlit/secrets.toml.example", "logs/.gitkeep", "src/app/main.py",
-                 "data/expert_labels/expert_labels.json", "config/formal_evaluation.json"):
+                 "config/formal_evaluation.json"):
         assert not rsc.is_ignored(kept, rules), kept
 
 
