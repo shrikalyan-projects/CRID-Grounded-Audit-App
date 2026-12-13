@@ -104,7 +104,7 @@ with st.expander("Load a transaction", expanded=ss.tx is None):
             ptime = c5.text_input("Posting time HH:MM (optional)", key="m_time")
             user = c6.text_input("User ID", key="m_user")
             c7, c8 = st.columns(2)
-            manual = c7.selectbox("Manual entry", ["UNKNOWN", "Yes", "No"], key="m_manual")
+            manual = c7.selectbox("Evidence present", ["UNKNOWN", "Yes", "No"], key="m_manual")
             score = c8.number_input("ML anomaly score 0-1 (optional)", min_value=0.0, max_value=1.0,
                                     value=None, step=0.01, key="m_score")
             signals = st.multiselect(
