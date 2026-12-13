@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "frozen": false,
+  "approved_by": null,
+  "approval_date": null,
+  "CRID_VERSION": "0.1",
+  "PROMPT_VERSION": "0.2",
+  "SYSTEM_VERSION": "0.1-unfrozen",
+  "MODEL": "openai/gpt-oss-120b",
+  "ALLOW_MODEL_FALLBACK": false,
+  "KNOWLEDGE_SELECTION": {"method": "direct_mapping+supplementary_keyword", "top_k": 3, "min_score": 0.3},
+  "MODEL_RANDOMNESS": {"temperature": 0},
+  "metric_definitions": {"binary_positive_label": null, "reliance_definition_approved": false},
+  "excluded_auditor_ids": ["TEST_AUDITOR_001"],
+  "excluded_auditor_prefixes": ["TEST_"],
+  "fingerprints": {"crid_release_sha256": null, "mapping_sha256": null, "prompt_sha256": null,
+                   "output_schema_sha256": null}
+}

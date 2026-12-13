@@ -1,0 +1,24 @@
+{
+  "transaction_id": "TX001",
+  "transaction_type": "journal_entry",
+  "amount": 487500,
+  "currency": "EUR",
+  "posting_date": "2026-12-31",
+  "posting_time": "23:48",
+  "user_id": "U153",
+  "manual_entry": true,
+  "signals": ["after_hours_posting", "period_end_posting", "manual_je"],
+  "rule_evidence": [
+    {"rule_id": "RBA-JE-02", "rule_name": "Period-end posting", "triggered": true}
+  ],
+  "ml_evidence": {"anomaly_score": 0.996},
+  "shap_evidence": [
+    {"feature": "amount", "importance": 0.31},
+    {"feature": "posting_hour", "importance": 0.24}
+  ],
+  "available_control_evidence": {
+    "approval_status": "UNKNOWN",
+    "supporting_documentation": "UNKNOWN",
+    "business_rationale": "UNKNOWN"
+  }
+}

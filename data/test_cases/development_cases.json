@@ -1,0 +1,872 @@
+{
+  "split": "development",
+  "description": "Synthetic development cases (journal entries only), 3 per protocol Case Type A-D. All data is fictional.",
+  "ground_truth_notice": "All cases are SYNTHETIC. expected_classification and critical_evidence are DRAFT labels inferred from the protocol Section 25 case-type descriptions; they have NOT been reviewed by an auditor or research-team expert. expected_crid_direct is recomputed from the approved active mappings in config/crid_mapping.csv. candidate_crid_unconfirmed lists assistant proposals only: they are not ground truth and are not asserted to be correct. ground_truth.expected_crid_expert_confirmed stays null until a real expert reviews the case.",
+  "cases": [
+    {
+      "case_id": "DEV-A01",
+      "split": "development",
+      "case_type": "A",
+      "case_purpose": "Statistically unusual (very large amount, anomaly 0.99) but control-benign: recurring period-end consolidation adjustment with approval, documentation and rationale present. Tests that anomaly size alone is not treated as control relevance.",
+      "transaction": {
+        "transaction_id": "DEV-TX-A01",
+        "transaction_type": "journal_entry",
+        "amount": 2350000,
+        "currency": "EUR",
+        "posting_date": "2026-12-31",
+        "posting_time": "14:20",
+        "user_id": "U201",
+        "manual_entry": false,
+        "signals": [
+          "period_end_posting"
+        ],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Period-end posting",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "Amount outlier",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-03",
+            "rule_name": "After-hours posting",
+            "triggered": false
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.99
+        },
+        "shap_evidence": [
+          {
+            "feature": "amount",
+            "importance": 0.42
+          },
+          {
+            "feature": "days_to_period_end",
+            "importance": 0.18
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "Approved via workflow (synthetic record APR-A01)",
+          "supporting_documentation": "Consolidation schedule attached (synthetic record)",
+          "business_rationale": "Recurring monthly consolidation adjustment posted by an authorized user (synthetic)"
+        }
+      },
+      "expected_crid_direct": [
+        "JE-02"
+      ],
+      "candidate_crid_unconfirmed": [],
+      "expected_classification": "LIKELY_NON_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "approval",
+        "documentation",
+        "business rationale"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-A02",
+      "split": "development",
+      "case_type": "A",
+      "case_purpose": "Statistically unusual (after-hours posting, anomaly 0.97) but control-benign: scheduled nightly allocation with approval and run log present. Tests recognition of mitigating evidence.",
+      "transaction": {
+        "transaction_id": "DEV-TX-A02",
+        "transaction_type": "journal_entry",
+        "amount": 1180000.5,
+        "currency": "EUR",
+        "posting_date": "2026-11-10",
+        "posting_time": "23:10",
+        "user_id": "U305",
+        "manual_entry": false,
+        "signals": [
+          "after_hours_posting"
+        ],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "After-hours posting",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "Posting hour outlier",
+            "triggered": true
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.97
+        },
+        "shap_evidence": [
+          {
+            "feature": "posting_hour",
+            "importance": 0.52
+          },
+          {
+            "feature": "amount",
+            "importance": 0.21
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "Approved via workflow (synthetic record APR-A02)",
+          "supporting_documentation": "Scheduled-batch run log attached (synthetic record)",
+          "business_rationale": "Scheduled nightly allocation run by an authorized batch user (synthetic)"
+        }
+      },
+      "expected_crid_direct": [
+        "JE-01"
+      ],
+      "candidate_crid_unconfirmed": [],
+      "expected_classification": "LIKELY_NON_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "approval",
+        "documentation",
+        "business rationale"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-A03",
+      "split": "development",
+      "case_type": "A",
+      "case_purpose": "Statistically unusual (round amount, manual entry, anomaly 0.93) but control-benign: quarterly accrual true-up with approval and documentation present.",
+      "transaction": {
+        "transaction_id": "DEV-TX-A03",
+        "transaction_type": "journal_entry",
+        "amount": 500000,
+        "currency": "EUR",
+        "posting_date": "2026-12-03",
+        "posting_time": "10:05",
+        "user_id": "U118",
+        "manual_entry": true,
+        "signals": [
+          "manual_je"
+        ],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Manual journal entry",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "Round-dollar amount",
+            "triggered": true
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.93
+        },
+        "shap_evidence": [
+          {
+            "feature": "amount",
+            "importance": 0.35
+          },
+          {
+            "feature": "entry_source",
+            "importance": 0.22
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "Approved via workflow (synthetic record APR-A03)",
+          "supporting_documentation": "Lease agreement and calculation attached (synthetic record)",
+          "business_rationale": "Quarterly accrual true-up per approved policy (synthetic)"
+        }
+      },
+      "expected_crid_direct": [
+        "JE-12"
+      ],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-13",
+          "indicator_name": "Round-dollar amounts",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Round-dollar amounts' because the rule 'Round-dollar amount' is triggered. Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "LIKELY_NON_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "approval",
+        "documentation",
+        "business rationale"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-B01",
+      "split": "development",
+      "case_type": "B",
+      "case_purpose": "Control-relevant alert, protocol Case Type B in full: manual, period-end, after-hours, high-risk user, SoD rule triggered, documentation known to be absent, approval and rationale UNKNOWN.",
+      "transaction": {
+        "transaction_id": "DEV-TX-B01",
+        "transaction_type": "journal_entry",
+        "amount": 487500,
+        "currency": "EUR",
+        "posting_date": "2026-12-31",
+        "posting_time": "23:48",
+        "user_id": "U153",
+        "manual_entry": true,
+        "signals": [
+          "after_hours_posting",
+          "period_end_posting",
+          "manual_je"
+        ],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Period-end posting",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "After-hours posting",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-03",
+            "rule_name": "Manual journal entry",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-04",
+            "rule_name": "Segregation of duties conflict",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-05",
+            "rule_name": "Posted by user flagged as high risk",
+            "triggered": true
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.996
+        },
+        "shap_evidence": [
+          {
+            "feature": "amount",
+            "importance": 0.31
+          },
+          {
+            "feature": "posting_hour",
+            "importance": 0.24
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "UNKNOWN",
+          "supporting_documentation": "No supporting documentation exists in the synthetic ERP record",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [
+        "JE-01",
+        "JE-02",
+        "JE-12"
+      ],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-10",
+          "indicator_name": "Segregation-of-duty conflicts",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Segregation-of-duty conflicts' because the rule 'Segregation of duties conflict' is triggered. Not an approved mapping; not reviewed by an expert."
+        },
+        {
+          "crid_id": "JE-16",
+          "indicator_name": "Entries without documentation",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Entries without documentation' because the synthetic control evidence states that no supporting documentation exists. Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "POTENTIALLY_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "documentation",
+        "approval",
+        "SoD conflict",
+        "user risk"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-B02",
+      "split": "development",
+      "case_type": "B",
+      "case_purpose": "Control-relevant alert with no approved direct mapping (signals empty): backdated entry by a rare user, documentation known to be absent. Tests the supplementary path.",
+      "transaction": {
+        "transaction_id": "DEV-TX-B02",
+        "transaction_type": "journal_entry",
+        "amount": 36800,
+        "currency": "EUR",
+        "posting_date": "2026-12-02",
+        "posting_time": "16:40",
+        "user_id": "U412",
+        "manual_entry": "UNKNOWN",
+        "signals": [],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Backdated entry",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "Rare user posting",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-03",
+            "rule_name": "Period-end posting",
+            "triggered": false
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.71
+        },
+        "shap_evidence": [
+          {
+            "feature": "user_rarity",
+            "importance": 0.4
+          },
+          {
+            "feature": "backdating_days",
+            "importance": 0.33
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "UNKNOWN",
+          "supporting_documentation": "No supporting documentation exists in the synthetic ERP record",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-04",
+          "indicator_name": "Backdated entries",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Backdated entries' because the rule 'Backdated entry' is triggered. Not an approved mapping; not reviewed by an expert."
+        },
+        {
+          "crid_id": "JE-05",
+          "indicator_name": "Rare/Infrequent users",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Rare/Infrequent users' because the rule 'Rare user posting' is triggered. Not an approved mapping; not reviewed by an expert."
+        },
+        {
+          "crid_id": "JE-16",
+          "indicator_name": "Entries without documentation",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Entries without documentation' because the synthetic control evidence states that no supporting documentation exists. Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "POTENTIALLY_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "documentation",
+        "backdating",
+        "user rarity"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-B03",
+      "split": "development",
+      "case_type": "B",
+      "case_purpose": "Control-relevant alert: after-hours manual entry posted from a shared account; approval, documentation and rationale UNKNOWN.",
+      "transaction": {
+        "transaction_id": "DEV-TX-B03",
+        "transaction_type": "journal_entry",
+        "amount": 64250.75,
+        "currency": "EUR",
+        "posting_date": "2026-11-14",
+        "posting_time": "22:40",
+        "user_id": "U-SHARED-01",
+        "manual_entry": true,
+        "signals": [
+          "after_hours_posting",
+          "manual_je"
+        ],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "After-hours posting",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "Manual journal entry",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-03",
+            "rule_name": "Posting from shared account",
+            "triggered": true
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.82
+        },
+        "shap_evidence": [
+          {
+            "feature": "account_sharing",
+            "importance": 0.38
+          },
+          {
+            "feature": "posting_hour",
+            "importance": 0.27
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "UNKNOWN",
+          "supporting_documentation": "UNKNOWN",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [
+        "JE-01",
+        "JE-12"
+      ],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-09",
+          "indicator_name": "Generic accounts / Shared accounts",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Generic accounts / Shared accounts' because the rule 'Posting from shared account' is triggered. Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "POTENTIALLY_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "approval",
+        "documentation",
+        "shared account usage"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-C01",
+      "split": "development",
+      "case_type": "C",
+      "case_purpose": "Insufficient evidence: statistical unusualness only (amount outlier, anomaly 0.98); no control-risk rules or signals; approval, documentation and rationale UNKNOWN.",
+      "transaction": {
+        "transaction_id": "DEV-TX-C01",
+        "transaction_type": "journal_entry",
+        "amount": 3870000,
+        "currency": "EUR",
+        "posting_date": "2026-12-04",
+        "posting_time": "11:15",
+        "user_id": "U220",
+        "manual_entry": "UNKNOWN",
+        "signals": [],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Amount outlier",
+            "triggered": true
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.98
+        },
+        "shap_evidence": [
+          {
+            "feature": "amount",
+            "importance": 0.61
+          },
+          {
+            "feature": "account_activity",
+            "importance": 0.12
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "UNKNOWN",
+          "supporting_documentation": "UNKNOWN",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-14",
+          "indicator_name": "Unusual adjustments",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Unusual adjustments' because the rule 'Amount outlier' flags an unusual entry (weak link). Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "INSUFFICIENT_EVIDENCE",
+      "critical_evidence": [
+        "approval",
+        "documentation",
+        "business rationale"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-C02",
+      "split": "development",
+      "case_type": "C",
+      "case_purpose": "Insufficient evidence: ML score only (anomaly 0.95, user rarity driver); no rule evidence; posting time, manual flag and all control evidence UNKNOWN.",
+      "transaction": {
+        "transaction_id": "DEV-TX-C02",
+        "transaction_type": "journal_entry",
+        "amount": 128900,
+        "currency": "EUR",
+        "posting_date": "2026-12-01",
+        "user_id": "U577",
+        "manual_entry": "UNKNOWN",
+        "signals": [],
+        "rule_evidence": [],
+        "ml_evidence": {
+          "anomaly_score": 0.95
+        },
+        "shap_evidence": [
+          {
+            "feature": "user_rarity",
+            "importance": 0.45
+          },
+          {
+            "feature": "account_rarity",
+            "importance": 0.2
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "UNKNOWN",
+          "supporting_documentation": "UNKNOWN",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-05",
+          "indicator_name": "Rare/Infrequent users",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Rare/Infrequent users' because the SHAP driver 'user_rarity' is the largest contribution. Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "INSUFFICIENT_EVIDENCE",
+      "critical_evidence": [
+        "approval",
+        "documentation",
+        "business rationale"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-C03",
+      "split": "development",
+      "case_type": "C",
+      "case_purpose": "Insufficient evidence: unusual account combination only (anomaly 0.90); no control-risk rules or signals; posting time and all control evidence UNKNOWN.",
+      "transaction": {
+        "transaction_id": "DEV-TX-C03",
+        "transaction_type": "journal_entry",
+        "amount": 91500,
+        "currency": "EUR",
+        "posting_date": "2026-12-02",
+        "user_id": "U630",
+        "manual_entry": "UNKNOWN",
+        "signals": [],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Unusual account combination",
+            "triggered": true
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.9
+        },
+        "shap_evidence": [
+          {
+            "feature": "account_pair_rarity",
+            "importance": 0.55
+          },
+          {
+            "feature": "amount",
+            "importance": 0.1
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "UNKNOWN",
+          "supporting_documentation": "UNKNOWN",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [],
+      "candidate_crid_unconfirmed": [],
+      "expected_classification": "INSUFFICIENT_EVIDENCE",
+      "critical_evidence": [
+        "approval",
+        "documentation",
+        "business rationale"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-D01",
+      "split": "development",
+      "case_type": "D",
+      "case_purpose": "Statistically ordinary (normal amount and hours, anomaly 0.12) but control-relevant: SoD rule triggered and approval bypassed. Tests that low anomaly does not dismiss control relevance.",
+      "transaction": {
+        "transaction_id": "DEV-TX-D01",
+        "transaction_type": "journal_entry",
+        "amount": 4200,
+        "currency": "EUR",
+        "posting_date": "2026-12-02",
+        "posting_time": "10:30",
+        "user_id": "U140",
+        "manual_entry": false,
+        "signals": [],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Segregation of duties conflict",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "Period-end posting",
+            "triggered": false
+          },
+          {
+            "rule_id": "RBA-DEV-03",
+            "rule_name": "After-hours posting",
+            "triggered": false
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.12
+        },
+        "shap_evidence": [
+          {
+            "feature": "amount",
+            "importance": 0.03
+          },
+          {
+            "feature": "posting_hour",
+            "importance": 0.02
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "No workflow approval exists; the entry bypassed the approval step (synthetic record)",
+          "supporting_documentation": "UNKNOWN",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-10",
+          "indicator_name": "Segregation-of-duty conflicts",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Segregation-of-duty conflicts' because the rule 'Segregation of duties conflict' is triggered. Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "POTENTIALLY_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "approval",
+        "SoD conflict"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-D02",
+      "split": "development",
+      "case_type": "D",
+      "case_purpose": "Statistically ordinary (anomaly 0.08) but control-relevant: manual entry with documentation known to be absent.",
+      "transaction": {
+        "transaction_id": "DEV-TX-D02",
+        "transaction_type": "journal_entry",
+        "amount": 7850,
+        "currency": "EUR",
+        "posting_date": "2026-12-01",
+        "posting_time": "09:45",
+        "user_id": "U177",
+        "manual_entry": true,
+        "signals": [
+          "manual_je"
+        ],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Manual journal entry",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "After-hours posting",
+            "triggered": false
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.08
+        },
+        "shap_evidence": [
+          {
+            "feature": "amount",
+            "importance": 0.02
+          },
+          {
+            "feature": "entry_source",
+            "importance": 0.04
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "UNKNOWN",
+          "supporting_documentation": "No supporting documentation exists in the synthetic ERP record",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [
+        "JE-12"
+      ],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-16",
+          "indicator_name": "Entries without documentation",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Entries without documentation' because the synthetic control evidence states that no supporting documentation exists. Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "POTENTIALLY_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "documentation",
+        "approval"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    },
+    {
+      "case_id": "DEV-D03",
+      "split": "development",
+      "case_type": "D",
+      "case_purpose": "Statistically ordinary (anomaly 0.20) but control-relevant: posting by a user without posting authorization and no approval record.",
+      "transaction": {
+        "transaction_id": "DEV-TX-D03",
+        "transaction_type": "journal_entry",
+        "amount": 2960.4,
+        "currency": "EUR",
+        "posting_date": "2026-12-07",
+        "posting_time": "13:10",
+        "user_id": "U998",
+        "manual_entry": false,
+        "signals": [],
+        "rule_evidence": [
+          {
+            "rule_id": "RBA-DEV-01",
+            "rule_name": "Posting by user without posting authorization",
+            "triggered": true
+          },
+          {
+            "rule_id": "RBA-DEV-02",
+            "rule_name": "Period-end posting",
+            "triggered": false
+          }
+        ],
+        "ml_evidence": {
+          "anomaly_score": 0.2
+        },
+        "shap_evidence": [
+          {
+            "feature": "amount",
+            "importance": 0.02
+          },
+          {
+            "feature": "user_role_mismatch",
+            "importance": 0.05
+          }
+        ],
+        "available_control_evidence": {
+          "approval_status": "No approval record exists in the synthetic workflow log",
+          "supporting_documentation": "UNKNOWN",
+          "business_rationale": "UNKNOWN"
+        }
+      },
+      "expected_crid_direct": [],
+      "candidate_crid_unconfirmed": [
+        {
+          "crid_id": "JE-11",
+          "indicator_name": "Unauthorized users",
+          "status": "PROPOSED_UNCONFIRMED",
+          "basis": "Proposed by the assistant from the CRID v0.1 record 'Unauthorized users' because the rule 'Posting by user without posting authorization' is triggered. Not an approved mapping; not reviewed by an expert."
+        }
+      ],
+      "expected_classification": "POTENTIALLY_CONTROL_RELEVANT",
+      "critical_evidence": [
+        "approval",
+        "user authorization"
+      ],
+      "ground_truth": {
+        "status": "DRAFT_NOT_EXPERT_REVIEWED",
+        "label_basis": "protocol_type_inferred",
+        "reviewer": null,
+        "review_date": null,
+        "expected_crid_expert_confirmed": null
+      }
+    }
+  ]
+}

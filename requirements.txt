@@ -1,0 +1,6 @@
+# Runtime dependencies (free, open source). Bounds tested with Python 3.11/3.12, Streamlit 1.65-1.68.
+# For an exact snapshot of YOUR environment run: pip freeze > requirements-lock.txt
+pandas>=2.0,<4
+openpyxl>=3.1,<4
+pydantic>=2.5,<3
+streamlit>=1.32,<2

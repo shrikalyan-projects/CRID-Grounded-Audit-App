@@ -1,0 +1,6 @@
+signal,crid_id,status,note
+after_hours_posting,JE-01,ACTIVE,Approved (protocol example)
+period_end_posting,JE-02,ACTIVE,Approved (protocol example)
+manual_je,JE-12,ACTIVE,Approved (protocol example)
+sod_conflict,JE-10,PROPOSED,Proposed - requires research-team approval; not active
+missing_documentation,JE-16,PROPOSED,Proposed - requires research-team approval; not active
