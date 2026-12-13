@@ -1,0 +1,56 @@
+{
+  "releases": [
+    {
+      "version": "0.1",
+      "file": "crid_v0.1.json",
+      "sha256": "4fb088ef985d458aefcb3366f7f944d7b1db2bf44d36bb00ba7667726cc5dd41",
+      "date": "2026-12-12",
+      "counts": {
+        "total_indicators": 35,
+        "evidence_rows": 35,
+        "journal_entry": 16,
+        "vendor_payment": 19
+      },
+      "records_added": [
+        "JE-01",
+        "JE-02",
+        "JE-03",
+        "JE-04",
+        "JE-05",
+        "JE-06",
+        "JE-07",
+        "JE-08",
+        "JE-09",
+        "JE-10",
+        "JE-11",
+        "JE-12",
+        "JE-13",
+        "JE-14",
+        "JE-15",
+        "JE-16",
+        "VP-01",
+        "VP-02",
+        "VP-03",
+        "VP-04",
+        "VP-05",
+        "VP-06",
+        "VP-07",
+        "VP-08",
+        "VP-09",
+        "VP-10",
+        "VP-11",
+        "VP-12",
+        "VP-13",
+        "VP-14",
+        "VP-15",
+        "VP-16",
+        "VP-17",
+        "VP-18",
+        "VP-19"
+      ],
+      "records_modified": [],
+      "records_deprecated": [],
+      "reason": "Initial release"
+    }
+  ]
+}

@@ -1,0 +1,1170 @@
+{
+  "crid_version": "0.1",
+  "generated_at": "2026-12-09T13:31:31+00:00",
+  "source": {
+    "file": "data/raw/CRID_MASTER.xlsx",
+    "sheet": "Sheet2",
+    "sha256": "95699a2b9b1c88e6628358ae046b42d8bcfd57123cc7c166f5cd6e642fc8a501"
+  },
+  "counts": {
+    "total_indicators": 35,
+    "evidence_rows": 35,
+    "journal_entry": 16,
+    "vendor_payment": 19
+  },
+  "source_stats": {
+    "text_fields_with_leading_or_trailing_whitespace": 51
+  },
+  "evidence_strength_scale": {
+    "journal_entry": [
+      {
+        "sheet_row": 49,
+        "text": "1 = Mentioned rarely"
+      },
+      {
+        "sheet_row": 50,
+        "text": "2 = Mentioned occasionally"
+      },
+      {
+        "sheet_row": 51,
+        "text": "3 = Frequently mentioned"
+      },
+      {
+        "sheet_row": 52,
+        "text": "4 = Widely accepted"
+      },
+      {
+        "sheet_row": 53,
+        "text": "5 = Strongly established in literature and practice"
+      }
+    ]
+  },
+  "review_flags": [
+    {
+      "severity": "review",
+      "type": "MANUAL_EVIDENCE_LINK",
+      "indicator_ids": [
+        "JE-01"
+      ],
+      "sheet_rows": [
+        50
+      ],
+      "detail": "Evidence row 'After-Hours Postings' does not match an indicator name; linked by manual map to ['JE-01']. Please confirm."
+    },
+    {
+      "severity": "review",
+      "type": "MANUAL_EVIDENCE_LINK",
+      "indicator_ids": [
+        "JE-01"
+      ],
+      "sheet_rows": [
+        51
+      ],
+      "detail": "Evidence row 'Weekend / Holiday Postings' does not match an indicator name; linked by manual map to ['JE-01']. Please confirm."
+    },
+    {
+      "severity": "review",
+      "type": "MANUAL_EVIDENCE_LINK",
+      "indicator_ids": [
+        "JE-02"
+      ],
+      "sheet_rows": [
+        52
+      ],
+      "detail": "Evidence row 'Period-End Postings' does not match an indicator name; linked by manual map to ['JE-02']. Please confirm."
+    },
+    {
+      "severity": "review",
+      "type": "MANUAL_EVIDENCE_LINK",
+      "indicator_ids": [
+        "JE-06",
+        "JE-08"
+      ],
+      "sheet_rows": [
+        56
+      ],
+      "detail": "Evidence row 'Super / Privileged Users' does not match an indicator name; linked by manual map to ['JE-06', 'JE-08']. Please confirm."
+    },
+    {
+      "severity": "review",
+      "type": "SHARED_EVIDENCE_ROW",
+      "indicator_ids": [
+        "JE-06",
+        "JE-08"
+      ],
+      "sheet_rows": [
+        56
+      ],
+      "detail": "One evidence row ('Super / Privileged Users', strength 5) applies to several indicators ['JE-06', 'JE-08']. Not split or modified."
+    },
+    {
+      "severity": "review",
+      "type": "MANUAL_EVIDENCE_LINK",
+      "indicator_ids": [
+        "JE-09"
+      ],
+      "sheet_rows": [
+        59
+      ],
+      "detail": "Evidence row 'Shared / Generic Accounts' does not match an indicator name; linked by manual map to ['JE-09']. Please confirm."
+    },
+    {
+      "severity": "review",
+      "type": "MANUAL_EVIDENCE_LINK",
+      "indicator_ids": [
+        "JE-13"
+      ],
+      "sheet_rows": [
+        62
+      ],
+      "detail": "Evidence row 'Round-Dollar Entries' does not match an indicator name; linked by manual map to ['JE-13']. Please confirm."
+    },
+    {
+      "severity": "review",
+      "type": "MANUAL_EVIDENCE_LINK",
+      "indicator_ids": [
+        "JE-15"
+      ],
+      "sheet_rows": [
+        64
+      ],
+      "detail": "Evidence row 'Top-Side Journal Entries' does not match an indicator name; linked by manual map to ['JE-15']. Please confirm."
+    },
+    {
+      "severity": "review",
+      "type": "MULTIPLE_EVIDENCE_ROWS",
+      "indicator_ids": [
+        "JE-01"
+      ],
+      "sheet_rows": [
+        50,
+        51
+      ],
+      "detail": "JE-01 has 2 evidence rows (['After-Hours Postings', 'Weekend / Holiday Postings']) with strengths [4, 3] - values differ. Not resolved."
+    }
+  ],
+  "records": [
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-01",
+      "indicator_name": "After-hours / Weekend / Holiday postings  ",
+      "risk_category": "A - Timing Risks",
+      "definition": "Journal entries posted outside regular business hours or on non-business days, including late-night, weekend, or holiday postings.",
+      "audit_rationale": "Unusual timing patterns may warrant further investigation, particularly when entries occur shortly before financial reporting deadlines.",
+      "fraud_rationale": "Fraudulent entries may be posted outside normal business hours to avoid detection or oversight.",
+      "source_citation": "Marks, J.T. (2024, September 20). Journal Entries and Adjustments: A Fraud Danger Viewed Through the Lens of Forensic Accounting and Investigations. LinkedIn. https://www.linkedin.com/pulse/journal-entries-adjustments-biggest-fraud-danger-lens-jonathan-t--5dz8e",
+      "notes": "\"One of the most powerful techniques in forensic accounting is the ability to recognize patterns in journal entries. Investigators use data analytics to detect anomalies, including: Automated Entry Testing: Modern forensic tools allow investigators to flag journal entries based on predefined criteria, such as entries made outside regular business hours, large round numbers, or entries made by unauthorized personnel. Automated testing helps forensic accountants quickly identify entries that warrant further investigation. Fraudulent entries are often made after business hours or by individuals who typically do not have accounting responsibilities, making audit logs a vital source of evidence in identifying irregularities. Additionally, the timing of the entries should be compared to business operations. Late-night entries, especially those made right before financial reporting deadlines, are highly suspicious and should be flagged for further investigation\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "After-Hours Postings",
+          "evidence_strength": 4,
+          "source_type": "Practitioner Report",
+          "sheet_row": 50,
+          "link_method": "manual_name_map"
+        },
+        {
+          "source_row_name": "Weekend / Holiday Postings",
+          "evidence_strength": 3,
+          "source_type": "Practitioner Report",
+          "sheet_row": 51,
+          "link_method": "manual_name_map"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 3
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-02",
+      "indicator_name": "Period-end postings (e.g., month-end, quarter-end, year-end)     ",
+      "risk_category": "A - Timing Risks",
+      "definition": "Journal entry recorded at the end of the reporting period or after closing.",
+      "audit_rationale": "Period-end and post-closing entries may have a significant effect on reported financial results and therefore warrant additional audit attention.",
+      "fraud_rationale": "May be used to manipulate reported financial results or conceal fraudulent activity.",
+      "source_citation": "PCAOB (2025). AS 2401: Consideration of Fraud in a Financial Statement Audit , § 61. https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401 ",
+      "notes": "\"...recorded at the end of the period or as post-closing entries....\"",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Period-End Postings",
+          "evidence_strength": 5,
+          "source_type": "Audit Standard",
+          "sheet_row": 52,
+          "link_method": "manual_name_map"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 4
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-03",
+      "indicator_name": "Entries posted immediately before reporting deadlines     ",
+      "risk_category": "A - Timing Risks",
+      "definition": "Significant adjustments recorded shortly before financial reporting.",
+      "audit_rationale": "Last-minute adjustments that significantly affect financial results may indicate a risk of material misstatement and require further audit investigation.",
+      "fraud_rationale": "Such entries may be used to manipulate reported results immediately before reporting deadlines.",
+      "source_citation": "KPMG Handbook. (2025). Internal control over financial reporting. https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/handbook-internal-control-over-financial-reporting.pdf",
+      "notes": "\"... -last-minute adjustments that significantly affect financial results... \"",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Entries posted immediately before reporting deadlines     ",
+          "evidence_strength": 5,
+          "source_type": "Audit Standard",
+          "sheet_row": 53,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 5
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-04",
+      "indicator_name": "Backdated entries    ",
+      "risk_category": "A - Timing Risks",
+      "definition": "Journal entries recorded with a posting date earlier than the actual transaction date.",
+      "audit_rationale": "The ability to backdate entries may indicate weaknesses in controls over transaction recording and may result in inaccurate period reporting.",
+      "fraud_rationale": "Backdating may be used to manipulate financial results, conceal fraudulent activity, or shift transactions between reporting periods.",
+      "source_citation": "Modi, M. (2025). BACKDATED ACCOUNTING ENTRIES. Linkedin. https://www.linkedin.com/posts/manjari-modi-850728110_backdated-accounting-entries-backdated-activity-7295754093111762945-tQPq",
+      "notes": "\"Backdating accounting entries is generally not allowed, and proper controls should be in place to prevent such practices. When accounting entries are backdated, it can create risks, including:\n\n1. Lack of Accuracy: If entries are not recorded on the actual date of the transaction, it can misstate the financial position and results of the company for a particular period. This compromises the accuracy of the financial statements.\n\n2.Control Weaknesses: Allowing backdated entries is often a sign of weak internal controls. The absence of timely recording of transactions or the failure to implement proper checks can indicate that the organization is not maintaining good accounting practices.\n\n3.Fraud Risk: Backdating can be a tool for concealing fraudulent activities, such as adjusting financial results to meet targets, avoiding taxes, or covering up financial misstatements.\n\n4.Audit Implications:  During an audit, the auditor should verify whether backdated entries are allowed in the system. If they are, this is an immediate red flag, as it suggests that:\n\n. The organization may not be following appropriate accounting principles.\n. The controls over financial reporting and transaction recording could be inadequate\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Backdated Entries",
+          "evidence_strength": 4,
+          "source_type": "Practitioner Report",
+          "sheet_row": 54,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 6
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-05",
+      "indicator_name": "Rare/Infrequent users      ",
+      "risk_category": "B - User Risks",
+      "definition": "Journal entry posted to an unrelated, unusual, or rarely used account ",
+      "audit_rationale": "Entries affecting unusual or seldom-used accounts may warrant additional audit attention and investigation.",
+      "fraud_rationale": "Such accounts may be used to conceal fraudulent transactions or unusual financial activity.",
+      "source_citation": "PCAOB (2025). AS 2401: Consideration of Fraud in a Financial Statement Audit , § 61. https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401 ",
+      "notes": "\"Inappropriate journal entries and other adjustments often have certain unique identifying characteristics. Such characteristics may include entries (a) made to unrelated, unusual, or seldom-used accounts... \".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Rare / Infrequent Users",
+          "evidence_strength": 5,
+          "source_type": "Audit Standard",
+          "sheet_row": 55,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 7
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-06",
+      "indicator_name": "Privileged users    ",
+      "risk_category": "B - User Risks",
+      "definition": "Users granted elevated permissions to perform administrative or system-critical tasks beyond those of standard users.",
+      "audit_rationale": "Privileged access should be monitored because users may be able to perform multiple incompatible activities without normal restrictions.",
+      "fraud_rationale": "A privileged user may bypass segregation of duties and execute a sequence of activities that could facilitate fraudulent transactions.",
+      "source_citation": "Strand, I. (2025, June 18). Override Governance: Auditing Super-User Privileges in Sovereign Financial Systems. Abyrint. https://abyrint.com/perspectives/auditing-override-privileged-access-controls/",
+      "notes": "\"A single privileged user may have the ability to create a new vendor, enter an invoice for that vendor, and approve the payment—a sequence of actions that would be strictly prohibited for any other user.\"",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Super / Privileged Users",
+          "evidence_strength": 5,
+          "source_type": "Professional Guidance",
+          "sheet_row": 56,
+          "link_method": "manual_name_map"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 8
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-07",
+      "indicator_name": "System administrators    ",
+      "risk_category": "B - User Risks",
+      "definition": "Administrative users responsible for maintaining systems, applying security updates, managing user accounts, and troubleshooting.",
+      "audit_rationale": "Extensive administrative privileges create a need for appropriate governance and monitoring of system changes affecting financial systems.",
+      "fraud_rationale": "Administrators may have permissions that bypass segregation-of-duties controls, creating a risk of unauthorized system or financial data changes.",
+      "source_citation": "Strand, I. (2025, June 18). Override Governance: Auditing Super-User Privileges in Sovereign Financial Systems. Abyrint. https://abyrint.com/perspectives/auditing-override-privileged-access-controls/",
+      "notes": "\"[...] They are required to resolve critical technical errors, apply security patches, manage user roles, and perform other essential administrative tasks that fall outside the remit of a standard user. This necessity creates a paradox. To perform their function, administrators require permissions that intentionally violate the principle of segregation of duties ...\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "System Administrators",
+          "evidence_strength": 4,
+          "source_type": "Professional Guidance",
+          "sheet_row": 57,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 9
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-08",
+      "indicator_name": "Super-users      ",
+      "risk_category": "B - User Risks",
+      "definition": "Users with elevated system permissions that allow them to bypass standard system controls.",
+      "audit_rationale": "Super-user activity requires enhanced governance and monitoring because such users can bypass normal controls.",
+      "fraud_rationale": "The ability to override controls creates a significant risk of unauthorized changes, manipulation, or fraud.",
+      "source_citation": "Strand, I. (2025, June 18). Override Governance: Auditing Super-User Privileges in Sovereign Financial Systems. Abyrint. https://abyrint.com/perspectives/auditing-override-privileged-access-controls/",
+      "notes": "\"Yet, nearly every system contains an inherent, necessary vulnerability: the “superuser” or “administrator” account. These privileged accounts, which are essential for system maintenance and troubleshooting, have the power to bypass any and all of the standard controls that have been so carefully constructed. They represent the ultimate backdoor. Therefore, the governance and auditing of these accounts is not a secondary IT issue; it is one of the most critical components of fiduciary oversight\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Super / Privileged Users",
+          "evidence_strength": 5,
+          "source_type": "Professional Guidance",
+          "sheet_row": 56,
+          "link_method": "manual_name_map"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 10
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-09",
+      "indicator_name": "Generic accounts / Shared accounts  ",
+      "risk_category": "B - User Risks",
+      "definition": "Computer accounts that are not uniquely assigned to a single individual and may be shared by multiple users.    /   A single user account is accessed by multiple individuals using the same login credentials.",
+      "audit_rationale": "Activities performed through generic accounts cannot be reliably attributed to a specific individual, reducing auditability and accountability.     /    Shared accounts make it difficult to establish who performed a specific journal entry or system activity.",
+      "fraud_rationale": "Shared credentials may enable unauthorized activity or make it difficult to identify the person responsible for inappropriate journal entries.      /     Reduced accountability and shared passwords may facilitate unauthorized access or manipulation of financial transactions.",
+      "source_citation": "Generic User Accounts. (2016). University of Portsmouth. https://userguides.docstore.port.ac.uk/A931249.pdf",
+      "notes": "\"A generic account is a computer account that is not uniquely owned by an individual user. It might\nbe used by a number of individuals who share the same password. Ideally, user accounts should\nbe uniquely owned so that account activities can be attributed to a specific person (with a\nreasonable level of assurance). However, there may be circumstances where generic accounts are\nnecessary - subject to controls. This advisory sets out the main risks arising from the use of generic\naccounts and the risk mitigating controls necessary if their use is authorised\" (p.5).                             \"Generic accounts are a security risk. This risk can be reduced if generic account holders follow\nsome basic safe working practices. However, the risk cannot be eliminated entirely and\nany residual risk remains the responsibility of the ‘risk owner ’(the line manager responsible for\nthe generic account holder). There are some well-known security risks arising from the use of generic accounts:\n1.1 Accountability - individual actions and account activity is not traceable so there is no way to\nprove that an individual performed a specific action.\n1.2 File privacy - there is no way to achieve cross-user account security and protect the privacy of\nusers that might have access to the generic account.\n1.3 Information currency - All users have access to the same information storage and they can\nread, write, duplicate, delete or corrupt that information.\n1.4 Password security - Generic account passwords tend to become widely known outside the\ngroup of authorised users. The passwords to a generic account should be changed each time an\naccount user no longer needs access or is de-authorised from using that account\" (p.6).            ",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Shared / Generic Accounts",
+          "evidence_strength": 4,
+          "source_type": "Professional Guidance",
+          "sheet_row": 59,
+          "link_method": "manual_name_map"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 11
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-10",
+      "indicator_name": "Segregation-of-duty conflicts     ",
+      "risk_category": "B - User Risks",
+      "definition": "Incompatible responsibilities are assigned to the same individual without independent oversight.",
+      "audit_rationale": "Inadequate segregation of duties represents a weakness in internal control and increases the risk that transactions are not independently reviewed.",
+      "fraud_rationale": "Weak segregation of duties may facilitate unauthorized transactions or misappropriation because one individual can perform incompatible activities.",
+      "source_citation": "KPMG Handbook. (2025). Internal control over financial reporting. https://kpmg.com/kpmg-us/content/dam/kpmg/frv/pdf/2026/handbook-internal-control-over-financial-reporting.pdf",
+      "notes": "Specific examples of fraud risk factors: \"... -inadequate segregation of duties or independent\nchecks...\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Segregation-of-duty conflicts     ",
+          "evidence_strength": 5,
+          "source_type": "Audit Standard",
+          "sheet_row": 58,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 12
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-11",
+      "indicator_name": "Unauthorized users     ",
+      "risk_category": "B - User Risks",
+      "definition": "Users attempting to access financial systems without proper authorization or exhibiting anomalous access behavior.",
+      "audit_rationale": "Unusual access behavior may indicate compromised accounts or weaknesses in access controls and should be investigated.",
+      "fraud_rationale": "Unauthorized access may enable manipulation of journal entries, circumvention of controls, or fraudulent activity.",
+      "source_citation": "Aslam, Eman & Ahmad, Nisar. (2024). IAM and SOX Compliance in Modern Cybersecurity: How AI and Data Pipelines Shape Advanced Network Security Strategies. 10.13140/RG.2.2.34256.32001. ",
+      "notes": "\"Machine learning algorithms effectively recognized anomalous user behavior patterns, such as unusual login locations or times, indicating potential unauthorized access attempts. This improvement in detection accuracy directly correlates to reduced risks of data breaches and unauthorized data exposure. Additionally, adaptive AI models in IAM provided dynamic access control by adjusting permissions based on real-time user behavior, resulting in more robust access management\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Unauthorized Users",
+          "evidence_strength": 4,
+          "source_type": "Academic",
+          "sheet_row": 60,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 13
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-12",
+      "indicator_name": "Manual Journal Entries      ",
+      "risk_category": "C - Entry Risks",
+      "definition": "Journal entries that are created, processed, or approved manually rather than through automated system processes.",
+      "audit_rationale": "Manual processing increases the risk of errors, incomplete documentation, weak audit trails, and difficulties in verifying entries.",
+      "fraud_rationale": "Manual entries may create control vulnerabilities that facilitate fraud, particularly where segregation of duties is ineffective.",
+      "source_citation": "What is Manual Journal Entry? (2026). AICO. https://aico.ai/glossary/manual-journal-entry#:~:text=What%20Challenges%20Do%20Manual%20Journal,errors%20compromising%20financial%20data%20integrity. ",
+      "notes": "\"The dependence on manual intervention introduces significant risks to the financial close process. Human error remains the most persistent challenge, with transposition mistakes, incorrect account selections and balance errors compromising financial data integrity. These errors often cascade through financial statements, creating time-consuming investigations during audit periods. Manual entries also create control vulnerabilities that can enable fraud when proper segregation of duties is absent. The labour-intensive nature of creating, reviewing and approving these entries extends close timelines substantially, often becoming a bottleneck in meeting reporting deadlines. Additionally, maintaining proper documentation and audit trails becomes difficult when entries are processed manually. Without structured systems, organisations struggle to demonstrate compliance with accounting standards and regulatory requirements, leaving them exposed during audits\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Manual Journal Entries",
+          "evidence_strength": 4,
+          "source_type": "Practitioner Report",
+          "sheet_row": 61,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 14
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-13",
+      "indicator_name": "Round-dollar amounts    ",
+      "risk_category": "C - Entry Risks",
+      "definition": "Journal entry containing round amounts or repetitive ending digits.",
+      "audit_rationale": "Unusual numerical patterns may be identified through journal entry analytics and warrant further investigation.",
+      "fraud_rationale": "Round numbers may indicate fabricated, manipulated, or otherwise inappropriate entries.",
+      "source_citation": "PCAOB (2025). AS 2401: Consideration of Fraud in a Financial Statement Audit , § 61. https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401 ",
+      "notes": "\"...containing round numbers or a consistent ending number.\"",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Round-Dollar Entries",
+          "evidence_strength": 5,
+          "source_type": "Professional Guidance",
+          "sheet_row": 62,
+          "link_method": "manual_name_map"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 15
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-14",
+      "indicator_name": "Unusual adjustments   ",
+      "risk_category": "C - Entry Risks",
+      "definition": "Journal entry created by an individual who does not normally post journal entries.",
+      "audit_rationale": "May indicate unusual user activity or a potential breakdown in expected controls and segregation of duties.",
+      "fraud_rationale": "An unusual user may create unauthorized or inappropriate entries to manipulate financial information.",
+      "source_citation": "PCAOB (2025). AS 2401: Consideration of Fraud in a Financial Statement Audit , § 61. https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401 ",
+      "notes": "\"...made by individuals who typically do not make journal entries...\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Unusual Adjustments ",
+          "evidence_strength": 5,
+          "source_type": "Audit Standard",
+          "sheet_row": 63,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 16
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-15",
+      "indicator_name": "Top-side entries    ",
+      "risk_category": "C - Entry Risks",
+      "definition": "\"[...] manual adjustments made to an organization’s financial statements at the consolidation level rather than at the subsidiary or operational/individual entity level. Higher-level management often makes these entries during the consolidation/reporting process to adjust financial results, which may include revenue, expenses, or other accounts and are not directly linked to specific transactions or operational activities\".",
+      "audit_rationale": "Top-side entries may lack transaction-level audit trails and involve significant management judgment, making them more difficult to trace and verify.",
+      "fraud_rationale": "Senior management may use top-side entries to override controls, manipulate reported results, conceal losses, or misrepresent financial performance.",
+      "source_citation": "Marks, J.T. (2024). Fraud Tip Friday! Top-Side Journal Entries and the Propensity for Fraud. LinkedIn. https://www.linkedin.com/pulse/fraud-tip-friday-top-side-journal-entries-propensity-jonathan-t--1klze",
+      "notes": "\"Top-side journal entries pose a higher risk for fraud due to several factors:\n-Lack of Transparency: These entries can be opaque as they do not have a direct audit trail at the transaction level, making them difficult to trace and verify, thereby reducing the reliability of the financial statements.\n-Senior management frequently makes top-side entries, which raises the possibility of manipulation because they may have the power to override internal controls.\n-Complexity and Judgment: The entries may involve complex calculations and subjective judgments, making them harder to verify and easier to manipulate. They can result in common errors, such as incorrect calculations or misclassifications.\n-Decision-Making: Financial information can be distorted due to inaccurate and inappropriate adjustments, leading to poor decision-making by stakeholders\".                                                                               \"A prominent European payment processor falsified financial statements by inflating revenues and hiding losses through fictitious transactions and accounts. This led to the company’s insolvency and significant financial losses for investors; A telecommunications company improperly capitalized operating expenses, inflating its earnings. Senior management used top-side entries to bypass internal controls, leading to a major financial scandal and the company’s downfall\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Top-Side Journal Entries",
+          "evidence_strength": 5,
+          "source_type": "Professional Guidance",
+          "sheet_row": 64,
+          "link_method": "manual_name_map"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 17
+    },
+    {
+      "domain": "journal_entry",
+      "indicator_id": "JE-16",
+      "indicator_name": "Entries without documentation    ",
+      "risk_category": "C - Entry Risks",
+      "definition": "Journal entry containing little or no description or supporting explanation.",
+      "audit_rationale": "Insufficient documentation makes the entry difficult to verify, understand, and trace during audit procedures.",
+      "fraud_rationale": "Lack of documentation may conceal the purpose or nature of an inappropriate or fraudulent entry.",
+      "source_citation": "PCAOB (2025). AS 2401: Consideration of Fraud in a Financial Statement Audit , § 61. https://pcaobus.org/oversight/standards/auditing-standards/details/AS2401 ",
+      "notes": "\"...entries that have little or no explanation or description...\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Entries without documentation    ",
+          "evidence_strength": 5,
+          "source_type": "Audit Standard",
+          "sheet_row": 65,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 18
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-01",
+      "indicator_name": "New vendors ",
+      "risk_category": "D - Vendor Risks ",
+      "definition": "Creation of new supplier records in the vendor master file.",
+      "audit_rationale": "New vendor creation should be subject to appropriate approval and verification procedures to ensure that suppliers are legitimate.",
+      "fraud_rationale": "Fraudsters or colluding employees may create fictitious vendors to submit fraudulent invoices and receive unauthorized payments.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"[...] Insufficient segregation of duties between personnel thereby allowing some staff to have expansive responsibilities in setting up new suppliers on the master file, editing supplier standing data such as bank account numbers, entering invoices for payment, authorizing supplier payment runs, writing cheques, processing automated bank transfers, and/or performing bank reconciliations \" (p.7).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "New Vendors",
+          "evidence_strength": 4,
+          "source_type": "Academic",
+          "sheet_row": 69,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 26
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-02",
+      "indicator_name": "One-time vendors",
+      "risk_category": "D - Vendor Risks ",
+      "definition": "Transactions involving vendors or private individuals whose payment details are not maintained in the organization's ERP/vendor master system and who are used for one-off payments.",
+      "audit_rationale": "One-time vendor transactions may be more difficult to monitor, verify, and trace because recipient details are not maintained in the standard vendor master.",
+      "fraud_rationale": "Such transactions may facilitate manipulation of payment details, falsification of invoices, or fraudulent payments.",
+      "source_citation": "Corporate Treasury: 3 ways to prevent fraud risk in one-time vendor payments. (2022, September 2). TreasuryXL. https://treasuryxl.com/blog/corporate-treasury-3-ways-to-prevent-fraud-risk-in-one-time-vendor-payments/",
+      "notes": "\"one-time vendor transactions to companies or private individuals whose details are not in your ERP system pose a significant risk of fraud. They are challenging to track and easy to manipulate in an enterprise environment. This makes them a target for auditors, who want to clearly see you have monitored all points in the payment process where data can be altered. Changing the payment details or falsifying invoices are just a couple of mishandling examples, leading to massive fraud cases...\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "One-Time Vendors",
+          "evidence_strength": 4,
+          "source_type": "Practitioner Report",
+          "sheet_row": 70,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 27
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-03",
+      "indicator_name": "Vendor bank account changes / Vendor master changes    ",
+      "risk_category": "D - Vendor Risks ",
+      "definition": "Changes to vendor master data, particularly bank account information used for payment processing.",
+      "audit_rationale": "Changes to vendor master data should be independently verified and monitored because they directly affect payment routing.",
+      "fraud_rationale": "Unauthorized changes to bank account details may redirect legitimate vendor payments to fraudulent accounts.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"[...]  Insufficient segregation of duties between personnel thereby allowing some staff to have expansive responsibilities in setting up new suppliers on the master file, editing supplier standing data such as bank account numbers, entering invoices for payment, authorizing supplier payment runs, writing cheques, processing automated bank transfers, and/or performing bank reconciliations\" (p.7).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Vendor Bank Account Changes / Vendor Master Changes",
+          "evidence_strength": 4,
+          "source_type": "Academic",
+          "sheet_row": 71,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 28
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-04",
+      "indicator_name": "Duplicate vendors    ",
+      "risk_category": "D - Vendor Risks ",
+      "definition": "Multiple vendor master records exist for the same supplier (vendor) or suppliers (vendors) with very similar names or codes.",
+      "audit_rationale": "Duplicate vendor records can undermine automated duplicate-payment controls and should be identified through vendor master file reviews.",
+      "fraud_rationale": "Duplicate vendor records may be deliberately created or exploited to bypass duplicate-payment controls and facilitate fraudulent payments.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"[...] Poor supplier (vendor) master file housekeeping resulting in some suppliers having multiple master records against which invoices could be posted thereby negating inbuilt system \nchecks\" (p.7).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Duplicate Vendors",
+          "evidence_strength": 4,
+          "source_type": "Academic",
+          "sheet_row": 72,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 29
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-05",
+      "indicator_name": "Related-party vendors ",
+      "risk_category": "D - Vendor Risks ",
+      "definition": "Vendors that have a relationship with the organization or its management, owners, directors, key management personnel, close family members, or entities under common control.",
+      "audit_rationale": "Related-party transactions require additional attention regarding completeness, valuation, documentation, and appropriate financial statement disclosure.",
+      "fraud_rationale": "Related-party relationships may facilitate non-arm's-length transactions, profit shifting, concealment of liabilities, or manipulation of financial results.",
+      "source_citation": "Maharaj, J. (2026). Related Party Transactions: Audit Risks and Disclosures. Aurora Financials. https://aurorafinancials.com/related-party-transactions-audit-risks-and-disclosures/",
+      "notes": "\"Related party transactions are transactions between a business and parties that have the ability to influence decisions or exert control. This includes owners, directors, key management personnel, close family members, and entities under common control.\n\nThe risk does not arise from the transaction itself, but from the relationship. When parties are related, transactions may not occur on normal commercial terms, or may not be documented as rigorously as third-party dealings. Related party transactions can be used to shift profits, conceal liabilities, or present a more favourable financial position. Even when intentions are honest, informal arrangements increase the risk of error or omission.  One key risk is completeness. Management may overlook certain relationships or transactions, particularly when arrangements have existed for many years.\n\nValuation is another concern. Transactions may not be priced at market rates, which can affect profit, asset values, or tax positions.\n\nPresentation and disclosure risk is also significant. Even when transactions are correctly recorded, failure to disclose them appropriately can result in financial statements being misleading\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Related-Party Vendors",
+          "evidence_strength": 5,
+          "source_type": "Professional Guidance",
+          "sheet_row": 73,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 30
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-06",
+      "indicator_name": "High-risk vendors ",
+      "risk_category": "D - Vendor Risks ",
+      "definition": "Third-party vendors that have access to sensitive corporate information, handle financial transactions, or are critical to the organization's operations.",
+      "audit_rationale": "High-risk vendors require enhanced monitoring because failures involving them may have significant financial, operational, or information-security consequences.",
+      "fraud_rationale": "The greater access and operational dependence associated with high-risk vendors increases the potential impact of fraudulent or inappropriate activity.",
+      "source_citation": "What is a High-Risk Vendor? (2025, January 17). ZenGRC. https://www.zengrc.com/blog/what-is-a-high-risk-vendor/",
+      "notes": "\"A high-risk vendor is a third-party vendor with access to a company’s sensitive corporate information, handling its financial transactions, and having a high risk of information loss. A high-risk vendor is also a vendor that an organization depends on to run its operations.\n\nCompanies have been working with third-party vendors for years. But what has changed is the frequency and scale of third-party vendors’ use and the regulatory focus on how companies manage third-party vendors to address their inherent risks.\n\nTypically, organizations have addressed third-party risk in a siloed manner, with people only looking at specific risks. For example, financial institutions might focus on securing data and the risks of sharing data with third-party vendors. Consumer product industry organizations might focus on the dangers in ensuring their products’ safety and quality\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "High-Risk Vendors",
+          "evidence_strength": 4,
+          "source_type": "Practitioner Report",
+          "sheet_row": 74,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 31
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-07",
+      "indicator_name": "Duplicate payments    ",
+      "risk_category": "E - Payment Risks",
+      "definition": "Multiple payments made for the same invoice or the same goods and services.",
+      "audit_rationale": "Identifying duplicate payments helps detect AP control weaknesses and recover improperly disbursed funds.",
+      "fraud_rationale": "Duplicate payments may result from repeated invoice submissions, control failures, or fraudulent activity.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"[...]  Suppliers (vendors) who were not paid on time were sometimes known to re-submit their invoices which increased the risk of duplicate payment by the client. Perniciously, were this to occur, the duplicate paid invoice might not appear as an overpayment in the creditors ledger if the invoice had been raised twice as a liability then paid twice \nthereby reducing the liability to zero. To control this risk, most accounts payable systems were found to have an inbuilt warning if an identical invoice was entered more than once ...\" (p.6).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Duplicate Payments",
+          "evidence_strength": 5,
+          "source_type": "Academic",
+          "sheet_row": 75,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 32
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-08",
+      "indicator_name": "Duplicate invoice numbers ",
+      "risk_category": "E - Payment Risks",
+      "definition": "Invoices with identical or nearly identical vendor (supplier), invoice number, and invoice amount.",
+      "audit_rationale": "Duplicate invoice patterns should be investigated to determine whether invoices represent legitimate separate transactions or potential duplicate liabilities.",
+      "fraud_rationale": "Duplicate invoices may result in duplicate payments and financial losses when AP controls fail to detect them.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"[...] warning was triggered by an inbuilt system check using (i) same supplier (vendor), (ii) same invoice amount, and (iii) same invoice alphanumeric reference. If all data fields were identical on two entered invoices, the accounts payable system flagged it as a \nDUPLICATE INVOICE...\"  (p. 6).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Duplicate Invoice Numbers",
+          "evidence_strength": 5,
+          "source_type": "Academic",
+          "sheet_row": 76,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 33
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-09",
+      "indicator_name": "Split payments",
+      "risk_category": "E - Payment Risks",
+      "definition": "A single invoice or payment is divided into multiple smaller payments or allocated across different cost centers.",
+      "audit_rationale": "Split payments may warrant additional investigation because they can create unusual transaction patterns and may affect automated controls.",
+      "fraud_rationale": "Splitting payments may be used to circumvent approval thresholds or conceal fraudulent transactions. However, legitimate cost-center allocations can create false positives.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"[...] False positives which at first appeared to be erroneous payments arose where invoices were split into equal amounts across different cost centers, or where there were recurring payments of the same amount to the same supplier (vendor). In both cases, the data findings gave the wrong appearance of a DUPLICATE INVOICE error when in fact they were not. These were resolved through discussions with management\" (p.15).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Split Payments",
+          "evidence_strength": 3,
+          "source_type": "Academic",
+          "sheet_row": 77,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 34
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-10",
+      "indicator_name": "Unusual payment amounts",
+      "risk_category": "E - Payment Risks",
+      "definition": "Payments with amounts that are significantly higher than normal, inconsistent with historical transactions, or appear excessive relative to the goods or services received.",
+      "audit_rationale": "Unusually large or excessive payments may require additional audit investigation to determine whether they are supported by legitimate goods or services and appropriately authorized.",
+      "fraud_rationale": "May indicate fraudulent disbursements, unauthorized transactions, bribery, fictitious vendors, or misappropriation of assets.",
+      "source_citation": "PCAOB. (2025). AS 2405: Illegal Acts by Clients, § 9. https://pcaobus.org/oversight/standards/auditing-standards/details/AS2405 ",
+      "notes": "\"In applying audit procedures and evaluating the results of those procedures, the auditor may encounter specific information that may raise a question concerning possible illegal acts, such as the following: [...] -Large payments for unspecified services to consultants, affiliates, or employees,- Sales commissions or agents' fees that appear excessive in relation to those normally paid by the client or to the services actually received\n-Unusually large payments in cash, purchases of bank cashiers' checks in large amounts payable to bearer, transfers to numbered bank accounts, or similar transactions\n-Unexplained payments made to government officials or employees ...\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Unusual Payment Amounts",
+          "evidence_strength": 5,
+          "source_type": "Audit Standard",
+          "sheet_row": 78,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 35
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-11",
+      "indicator_name": "Round-dollar payments",
+      "risk_category": "E - Payment Risks",
+      "definition": "Payments recorded as exact round-dollar amounts (e.g., multiples of 1,000 or 1,000,000) rather than naturally varying transaction values.",
+      "audit_rationale": "Round-dollar patterns can be identified through audit data analytics and may warrant additional investigation for potential misstatements",
+      "fraud_rationale": "Fraudulent numbers are frequently round numbers and may be used in fictitious or manipulated transactions.",
+      "source_citation": "Nigrini, M.J. (2018, May 1). Round numbers: A fingerprint of fraud. Journal of Accountancy. AICPA & CIMA. https://www.journalofaccountancy.com/issues/2018/may/fraud-round-numbers/",
+      "notes": "\"Fraudulent numbers are frequently round numbers.\n\nAn appreciation of the overuse of round numbers by fraudsters may benefit internal auditors and forensic accountants who are proactively looking for fraud and bribery schemes as a part of a continuous monitoring program. External auditors could run round number audit data analytics tests in the planning phase of an audit that are designed, in part, to assess the risk of material misstatements. These round number tests could also be run in the audit’s testing phase as a test of controls and in the completion phase as a final review to detect possible misstatements.\n\nRounding to the nearest thousand or million dollars in financial statements, or to the nearest penny in earnings-per-share calculations, is done to make it easier for investors and other interested parties to focus on the important parts of the numbers. In a fraud fingerprint context, we are generally interested in transaction amounts or ledger balances that are exact multiples of $1,000 or $1,000,000. In the external auditing realm, AU-C Section 240, Consideration of Fraud in a Financial Statement Audit, requires journal entries to be examined for evidence of material misstatements due to fraud. AU-C Section 240.A49 states that inappropriate journal entries and other adjustments have characteristics that include the use of round numbers\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Round-Dollar Payments",
+          "evidence_strength": 5,
+          "source_type": "Professional Guidance",
+          "sheet_row": 79,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 36
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-12",
+      "indicator_name": "Excessive credit notes ",
+      "risk_category": "E - Payment Risks",
+      "definition": "А commercial document issued by a supplier to a buyer to reduce the amount owed",
+      "audit_rationale": "Frequent credit notes may warrant additional investigation into the underlying invoices, returns, pricing adjustments, and billing corrections.",
+      "fraud_rationale": "Excessive credit notes may indicate recurring billing errors, duplicate invoicing, pricing manipulation, or attempts to manipulate vendor balances.",
+      "source_citation": "Konhalkar, M. (2025, Oktober 6). Credit Notes and Debit Notes: A Complete Guide for Accounts Payable Professionals. Linkedin. https://www.linkedin.com/pulse/credit-notes-debit-complete-guide-accounts-payable-mangesh-kondhalkar-cjvtf",
+      "notes": "\"Credit notes are issued in various business scenarios:\n1. Return of Goods When products need to be sent back to the supplier, a credit note documents the financial reversal. This includes:\nDamaged or defective products returned to the supplier\nExcess inventory returned within the return policy period\nWrong items delivered and subsequently returned\nQuality issues discovered upon inspection\n2. Price Adjustments Sometimes the original pricing needs correction:\nOvercharges on the original invoice\nRetrospective discounts applied after purchase\nPrice match adjustments based on agreements\nPromotional discounts not initially applied\n3. Service-Related Issues When services don't meet expectations:\nServices not rendered as agreed in the contract\nQuality issues with services provided\nCancellation of partial orders before fulfillment\nUnderperformance against service level agreements\n4. Billing Errors Administrative mistakes that need correction:\nDuplicate invoicing for the same transaction\nIncorrect quantities billed on the invoice\nWrong tax calculations or rates applied\nMathematical errors in invoice totals\"",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Excessive Credit Notes",
+          "evidence_strength": 2,
+          "source_type": "Practitioner Report",
+          "sheet_row": 80,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 37
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-13",
+      "indicator_name": "Single approver dominance",
+      "risk_category": "F - Relationship Risks",
+      "definition": "One individual is responsible for authorizing supplier payment runs.",
+      "audit_rationale": "Concentration of approval authority reduces independent oversight and may indicate inadequate segregation of duties.",
+      "fraud_rationale": "A single individual with excessive approval authority may be able to authorize unauthorized or fraudulent payments without effective independent review.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"[...]  Insufficient segregation of duties between personnel \nthereby allowing some staff to have expansive responsibilities in setting up new suppliers on the master \nfile, editing supplier standing data such as bank account \nnumbers, entering invoices for payment, authorizing \nsupplier payment runs, writing cheques, processing \nautomated bank transfers, and/or performing bank \nreconciliations \" (p.7).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Single Approver Dominance",
+          "evidence_strength": 4,
+          "source_type": "Academic",
+          "sheet_row": 81,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 38
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-14",
+      "indicator_name": "Vendor concentration",
+      "risk_category": "F - Relationship Risks",
+      "definition": "A situation where the same vendor repeatedly receives contracts or a disproportionately large share of purchases or payments.",
+      "audit_rationale": "Concentration patterns may warrant review of procurement practices, supplier selection, and the appropriateness of recurring transactions.",
+      "fraud_rationale": "Excessive reliance on one vendor may indicate favoritism, conflicts of interest, or collusion between employees and suppliers.",
+      "source_citation": "Maharaj, J. (2025). Hidden Risks in Accounts Payable: Essential Audit Procedures You’re Missing. Aurora Financials. https://aurorafinancials.com/hidden-risks-in-accounts-payable-essential-audit-procedures-youre-missing/",
+      "notes": "\"A vital but often overlooked audit procedure for accounts payable involves regular checks of the vendor master file. These checks help spot inactive suppliers or patterns where the same vendors keep getting contracts\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Vendor Concentration",
+          "evidence_strength": 3,
+          "source_type": "Practitioner Report",
+          "sheet_row": 82,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 39
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-15",
+      "indicator_name": "Conflicts of interest / Employee–vendor relationships   ",
+      "risk_category": "F - Relationship Risks",
+      "definition": "Employees maintain inappropriate relationships with suppliers that may influence procurement or payment decisions.",
+      "audit_rationale": "Potential conflicts should be identified and assessed because personal relationships may compromise objectivity in supplier selection and payment decisions.",
+      "fraud_rationale": "Such relationships may facilitate collusion, kickback schemes, inflated invoices, or unauthorized payments.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"[...] Conflicts of interest between management and suppliers (vendors) \neither through lack of appropriate policies or deliberately \ndeceptive behavior \" (p.7).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Conflicts of Interest / Employee–Vendor Relationships",
+          "evidence_strength": 4,
+          "source_type": "Academic",
+          "sheet_row": 83,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 40
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-16",
+      "indicator_name": "Off-cycle payments",
+      "risk_category": "G - Timing Risks",
+      "definition": "Payments processed outside the organization's normal payment cycle or regular payment run.",
+      "audit_rationale": "Off-cycle payments may bypass standard approval, review, reconciliation, and documentation procedures.",
+      "fraud_rationale": "Inconsistent handling of off-cycle payments may increase the risk of unauthorized or fraudulent payments.",
+      "source_citation": "SOX Compliance and Payroll: What Every Payroll Professional Needs to Know. (n.d.). Payroll Central. https://www.payrollcentral.net/blog/sox-compliance-and-payroll",
+      "notes": "\"Red Flags That Signal Non-Compliance\n\nEven well-meaning payroll teams can unknowingly fall short of SOX requirements. Watch out for these warning signs:\n\nOne person processes, validates, and approves payroll\n\nManual changes are made without documentation or audit trail\n\nNo reconciliation is performed between payroll and accounting systems\n\nFormer employees retain access to payroll platforms\n\nBonus approvals and off-cycle payments are inconsistently handled\n\nEach of these increases your company’s risk of material misstatement and could trigger audit findings or penalties\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Off-Cycle Payments",
+          "evidence_strength": 3,
+          "source_type": "Practitioner Report",
+          "sheet_row": 84,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 41
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-17",
+      "indicator_name": "Urgent payments",
+      "risk_category": "G - Timing Risks",
+      "definition": "Payments requested or processed with exceptional urgency, often outside the normal payment process or approval timeline.",
+      "audit_rationale": "Urgent payment requests may pressure employees to bypass standard approval, verification, and due-diligence procedures.",
+      "fraud_rationale": "Fraudsters may exploit urgency to circumvent internal controls and obtain unauthorized payments.",
+      "source_citation": "Pocock, H. (2022, February 25). The dangers of the \"urgent\" payment... Lexology. https://www.lexology.com/library/detail.aspx?g=c2274124-557b-4ed5-99b8-3f77d5e07bee",
+      "notes": "\"[...] responding quickly to an emergency or crisis should not mean overriding or ignoring basic checks or controls. My suspicion is that many payments made to fraudsters would not have happened had simple due diligence on the recipient been undertaken.\n\nToo often fraudsters capitalise on urgency (real or imagined) to allow them to circumvent controls that would otherwise have cut off their opportunity. The email from the “CEO” requesting urgent payment to a previously unknown counterparty to take advantage of a “once in a lifetime” business opportunity is probably the best-known scam in this area\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Urgent Payments",
+          "evidence_strength": 4,
+          "source_type": "Practitioner Report",
+          "sheet_row": 85,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 42
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-18",
+      "indicator_name": "Manual payments",
+      "risk_category": "G - Timing Risks",
+      "definition": "Payments processed manually outside the standard accounts payable system, including handwritten cheques, petty cash, corporate credit cards, and one-off payments.",
+      "audit_rationale": "Manual payments may fall outside automated AP controls and make it more difficult to obtain a complete and consistent transaction population for audit testing.",
+      "fraud_rationale": "Manual processes may increase the risk of data-entry errors, duplicate invoices, duplicate payments, and fraudulent transactions.",
+      "source_citation": "Kelly, Christopher. (2023). Detecting supplier payment errors and fraud using a data warehouse audit approach. EDPACS. 67. 1-20. 10.1080/07366981.2023.2170724. ",
+      "notes": "\"The 15 cases each operated different accounts payable systems as shown in Table 1. Most also operated manual supplier payment systems, such as hand-drawn cheques, corporate credit cards, and special one-off payments which were processed outside the \naccounts payable system. It was surprising to find manual petty cash tins, normally used for trivial non-supplier payments of a local nature, were also used by some clients for occasional supplier invoice payments, justified weakly by management on the grounds of expediency. This meant complete transaction data had to be compiled not only from the recognized accounts payable systems shown in Table 1, but also from any peripheral payment processes in use\" (p.8).     \"[...] If multiple accounts payable systems had been \nused over the previous three years, the data fields from each system were manually stitched together and then data cleansed so that all historic data could be analyzed \nconsistently in the same transaction table. To this table was added any extraneous payment data such as credit cards, fuel cards, manual cheques, and petty cash, as any of these could be the source of MIS-DESCRIBED, MIS-ENTERED, or DUPLICATE INVOICES. This was particularly so if the same invoice was paid once through one system then duplicate-paid through a different system \" (p.9).",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Manual Payments",
+          "evidence_strength": 4,
+          "source_type": "Academic",
+          "sheet_row": 86,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 43
+    },
+    {
+      "domain": "vendor_payment",
+      "indicator_id": "VP-19",
+      "indicator_name": "Payments immediately following vendor changes ",
+      "risk_category": "G - Timing Risks",
+      "definition": "Payments processed shortly after changes are made to vendor master data, such as vendor information, bank account details, or other standing data.",
+      "audit_rationale": "Payments following recent vendor master changes should receive additional scrutiny to verify that changes were legitimate and appropriately authorized.",
+      "fraud_rationale": "Fraudsters may alter vendor payment details and then initiate or redirect a payment before the unauthorized change is detected.",
+      "source_citation": "Maharaj, J. (2025). Hidden Risks in Accounts Payable: Essential Audit Procedures You’re Missing. Aurora Financials. https://aurorafinancials.com/hidden-risks-in-accounts-payable-essential-audit-procedures-youre-missing/",
+      "notes": "\"Unauthorized vendor creation and payments\nPoor controls around vendor management create major risks. We noticed that duplicate or inactive vendors in master files lead to frequent duplicate payments and potential kickback schemes. These schemes involve employees working with suppliers who inflate invoices and split the extra payment after processing.\n\nCommon problems include:\n\nNo separate approval for adding new vendors\nPoor monitoring of vendor master files\nLimited verification of changes to vendor information\nA vital but often overlooked audit procedure for accounts payable involves regular checks of the vendor master file. These checks help spot inactive suppliers or patterns where the same vendors keep getting contracts\".",
+      "evidence_assessment": [
+        {
+          "source_row_name": "Payments Immediately Following Vendor Changes",
+          "evidence_strength": 3,
+          "source_type": "Practitioner Report",
+          "sheet_row": 87,
+          "link_method": "exact_name_match"
+        }
+      ],
+      "control_objective": [],
+      "risk_increasing_context": [],
+      "risk_reducing_context": [],
+      "evidence_to_examine": [],
+      "status": "ACTIVE",
+      "introduced_version": "0.1",
+      "last_modified_version": "0.1",
+      "deprecated_version": null,
+      "source_sheet_row": 44
+    }
+  ]
+}
